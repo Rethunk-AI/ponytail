@@ -2,7 +2,7 @@
 //
 // SessionStart context is parent-thread only and never reaches subagents, so
 // without this every Task-spawned agent runs ponytail-unaware.
-// When ponytail mode is active, each subagent gets the ruleset as one line: its brief carries the rest.
+// When ponytail mode is active, each subagent gets a short 2-3 line form of the rules (the full block stays in the parent session).
 //
 // Scoping (opt-in): set PONYTAIL_SUBAGENT_MATCHER to a regex and
 // the ruleset is injected only into subagents whose agent_type matches. The
@@ -25,15 +25,18 @@ const mode = readMode()
 if (!mode || mode === 'off') {
   process.exit(0)
 }
-// Ultra pushes back before building; a subagent cannot ask anyone, so it builds its brief at full.
-const activeMode: string = mode === 'ultra' ? 'full' : mode
+const level: string = mode
 
-const subagentLine = (level: string) =>
-  `PONYTAIL MODE ACTIVE — level: ${level}. Make the smallest complete change your brief asks for: reuse what exists, add no feature, option or abstraction nobody asked for, and keep the validation, error handling and tests the change needs.`
+const subagentText = (lvl: string) =>
+  [
+    `PONYTAIL MODE ACTIVE — level: ${lvl}. Make the smallest complete change your brief asks for: finish the callers, tests and fixtures it touches, and add nothing nobody asked for.`,
+    'End with what you skipped or did not check, and any risk.',
+    ...(lvl === 'ultra' ? ['Question the parts the need does not justify.'] : []),
+  ].join('\n')
 
 function inject(): void {
   try {
-    writeHookOutput('SubagentStart', activeMode, subagentLine(activeMode))
+    writeHookOutput('SubagentStart', level, subagentText(level))
   } catch {
     // Silent fail — a stdout error at hook exit must not surface as a hook failure.
   }

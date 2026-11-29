@@ -12,6 +12,7 @@ listed under the upstream version they apply to.
 
 - Hooks, scripts, tests and host plugins are TypeScript run by Bun; the gate is `bun run ci`.
 - Marketplaces are named `rethunk-ponytail`.
+- SubagentStart injects a 2-3 line short form (ultra adds one line) instead of the full block; SessionStart is unchanged.
 
 ### Removed
 

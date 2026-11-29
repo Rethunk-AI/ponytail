@@ -413,14 +413,25 @@ test('SubagentStart injects into subagents on Claude and Codex and stays silent 
   let output: HookOutput = JSON.parse(result.stdout)
   assert.equal(output.hookSpecificOutput.hookEventName, 'SubagentStart')
   assert.match(output.hookSpecificOutput.additionalContext, /PONYTAIL MODE ACTIVE — level: full/)
-  // A subagent's brief carries its rules: the ruleset rides along as one line, not the full block.
+  // A subagent gets the short form, not the full block.
   assert.ok(output.hookSpecificOutput.additionalContext.length < 400)
+  assert.doesNotMatch(output.hookSpecificOutput.additionalContext, /Question the parts/)
 
-  // Ultra stays in the main thread: subagents get full.
-  fs.writeFileSync(subFlag, 'ultra')
-  result = run('ponytail-subagent.ts', subEnv)
-  output = JSON.parse(result.stdout)
-  assert.match(output.hookSpecificOutput.additionalContext, /PONYTAIL MODE ACTIVE — level: full/)
+  // Ultra keeps its level and adds the question line; lite stays short too.
+  for (const level of ['lite', 'ultra']) {
+    fs.writeFileSync(subFlag, level)
+    result = run('ponytail-subagent.ts', subEnv)
+    output = JSON.parse(result.stdout)
+    const ctx = output.hookSpecificOutput.additionalContext
+    assert.match(ctx, new RegExp(`PONYTAIL MODE ACTIVE — level: ${level}`))
+    assert.ok(ctx.length < 400, `${level} short form is ${ctx.length} chars`)
+    assert.equal(/Question the parts/.test(ctx), level === 'ultra')
+  }
+
+  // The parent session still gets the full block.
+  fs.writeFileSync(subFlag, 'full')
+  result = run('ponytail-activate.ts', subEnv)
+  assert.ok(result.stdout.length > 1000, 'SessionStart keeps the full block')
 
   // No flag → ponytail off → inject nothing (empty stdout, no failure).
   fs.unlinkSync(subFlag)
