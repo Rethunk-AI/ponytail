@@ -128,8 +128,9 @@ test('every hook command points at a script that ships in hooks/', () => {
 // fires. The hook must never wait on stdin forever — that freezes the whole
 // session. It has to self-exit even when stdin stays open and empty. The
 // activate hook reads the SessionStart source from stdin too.
-for (const script of ['ponytail-mode-tracker.ts', 'ponytail-activate.ts']) {
-  test(`${script} self-exits when stdin never closes (no freeze)`, async () => {
+// The subagent hook only reads stdin when a matcher is set and the mode flag exists.
+for (const script of ['ponytail-mode-tracker.ts', 'ponytail-activate.ts', 'ponytail-subagent.ts']) {
+  test.concurrent(`${script} self-exits when stdin never closes (no freeze)`, async () => {
     const hook = path.join(root, 'hooks', script)
     // A throwaway home: the activate fallback writes the flag.
     const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ponytail-stdin-'))
@@ -138,7 +139,11 @@ for (const script of ['ponytail-mode-tracker.ts', 'ponytail-activate.ts']) {
       HOME: home,
       USERPROFILE: home,
       CLAUDE_CONFIG_DIR: path.join(home, '.claude'),
+      CLAUDE_PROJECT_DIR: '',
+      PONYTAIL_SUBAGENT_MATCHER: 'Explore',
     }
+    fs.mkdirSync(path.join(home, '.claude'), { recursive: true })
+    fs.writeFileSync(path.join(home, '.claude', '.ponytail-active'), 'full')
     // stdin is a pipe we never write to or end, reproducing the deadlock.
     const child = spawn(process.execPath, [hook], { env, stdio: ['pipe', 'ignore', 'ignore'] })
 
