@@ -49,7 +49,7 @@
     "knip": "knip",
     "check:rules": "bun scripts/check-rule-copies.ts",
     "check:versions": "bun scripts/check-versions.ts",
-    "test": "bun test",
+    "test": "bun test --parallel --no-isolate",
     "ci": "bun run lint && bun run typecheck && bun run knip && bun run check:rules && bun run check:versions && bun run test"
   },
   "pi": {

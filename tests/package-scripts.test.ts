@@ -12,7 +12,8 @@ test('root test script runs bun test, which covers the pi-extension tests', () =
     fs.readFileSync(path.join(root, 'package.json'), 'utf8'),
   )
 
-  assert.equal(packageJson.scripts.test, 'bun test')
+  // Flags only: a path argument would stop discovery from reaching pi-extension/test.
+  assert.match(packageJson.scripts.test, /^bun test( --[\w=-]+)*$/)
   assert.match(packageJson.scripts.ci, /bun run test$/)
   assert.ok(
     fs.readdirSync(path.join(root, 'pi-extension', 'test')).some((f) => f.endsWith('.test.ts')),
