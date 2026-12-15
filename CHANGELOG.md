@@ -8,6 +8,8 @@ listed under the upstream version they apply to.
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-15
+
 ### Changed
 
 - Hooks, scripts, tests and host plugins are TypeScript run by Bun; the gate is `bun run ci`.
