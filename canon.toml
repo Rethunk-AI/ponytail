@@ -1,5 +1,3 @@
 reconciled = "canon v0.1.0-poc"
 
 [deviations]
-"ts-biome-00006 style/noDefaultExport pi-extension/index.ts" = "host entry points loaded through their default export"
-"ts-biome-00006 style/noDefaultExport .opencode/plugins/index.ts" = "host entry points loaded through their default export"
