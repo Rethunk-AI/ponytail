@@ -8,6 +8,10 @@ listed under the upstream version they apply to.
 
 ## [Unreleased]
 
+### Changed
+
+- `rgit release` bumps the seven plugin manifests named in `.rgit.toml`; `scripts/check-versions.ts` still guards them.
+
 ## [5.4.0] - 2026-12-15
 
 ### Changed
