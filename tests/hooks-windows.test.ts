@@ -34,7 +34,7 @@ const PLUGIN_ROOT_PLACEHOLDER = /\$\{(?:CLAUDE_)?PLUGIN_ROOT\}/
 
 // Read inside each case so a missing/malformed file fails as a clean assertion,
 // not a load-time crash.
-interface CommandHook {
+type CommandHook = {
   command?: string
   commandWindows?: unknown
 }

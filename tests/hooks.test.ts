@@ -16,7 +16,7 @@ const root = path.join(import.meta.dirname, '..')
 
 type Env = Record<string, string | undefined>
 
-interface HookOutput {
+type HookOutput = {
   systemMessage?: unknown
   additionalContext?: string
   hookSpecificOutput: { hookEventName: string; additionalContext: string }

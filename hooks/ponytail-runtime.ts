@@ -21,7 +21,7 @@ const STATE_FILE = '.ponytail-active'
 // How long a hook waits for stdin before it proceeds with whatever arrived.
 const STDIN_FALLBACK_MS = 1000
 
-interface HookSpecificOutput {
+type HookSpecificOutput = {
   hookEventName: string
   additionalContext: string
 }

@@ -27,7 +27,7 @@ const BOM_RE = /^\uFEFF/
 const TRAILING_PUNCT_RE = /[.!?\s]+$/
 const SHELL_SAFE_RE = /^[A-Za-z0-9 _.\-:/\\~]+$/
 
-interface PonytailConfig {
+type PonytailConfig = {
   defaultMode?: unknown
   quietStartup?: unknown
   hideStatus?: unknown

@@ -22,7 +22,7 @@ import {
 
 const BOM_RE = /^\uFEFF/
 
-interface SessionStartPayload {
+type SessionStartPayload = {
   source?: unknown
 }
 

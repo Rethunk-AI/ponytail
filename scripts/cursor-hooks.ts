@@ -24,12 +24,12 @@ const PONYTAIL_HOOK = /[\\/]hooks[\\/]ponytail-[\w-]+\.ts(?=["'\s]|$)/
 
 type Scope = 'project' | 'user'
 
-interface HookEntry {
+type HookEntry = {
   command?: unknown
   [key: string]: unknown
 }
 
-interface HooksConfig {
+type HooksConfig = {
   version?: unknown
   hooks: Record<string, HookEntry[]>
   [key: string]: unknown

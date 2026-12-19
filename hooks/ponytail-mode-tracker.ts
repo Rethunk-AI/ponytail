@@ -21,17 +21,17 @@ const PONYTAIL_COMMAND_RE = /^[/@$]ponytail/
 const WHITESPACE_RE = /\s+/
 const SIGIL_RE = /^[@$]/
 
-interface PromptPayload {
+type PromptPayload = {
   prompt?: unknown
 }
 
-interface TurnState {
+type TurnState = {
   modeSwitched: boolean
   deactivated: boolean
   defaultNotice: string
 }
 
-interface Switch {
+type Switch = {
   mode: string | null
   reportOnly: boolean
 }

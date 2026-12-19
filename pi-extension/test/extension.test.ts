@@ -11,7 +11,7 @@ import ponytailExtension, {
   type SystemPromptResult,
 } from '../index.ts'
 
-interface Entry {
+type Entry = {
   type: string
   customType: string
   data: { mode: string }

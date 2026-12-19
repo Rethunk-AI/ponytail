@@ -15,7 +15,7 @@ import { readMode, STDIN_FALLBACK_MS, writeHookOutput } from './ponytail-runtime
 
 const BOM_RE = /^\uFEFF/
 
-interface SubagentPayload {
+type SubagentPayload = {
   agent_type?: unknown
 }
 

@@ -16,12 +16,12 @@ const DESCRIPTION_RE = /description:\s*(.+)/
 const LINE_BREAK_RE = /\r?\n/
 const INDENTED_RE = /^\s/
 
-interface CommandFile {
+type CommandFile = {
   description: string | undefined
   template: string
 }
 
-interface SkillFile {
+type SkillFile = {
   name: string | undefined
   description: string | undefined
   body: string

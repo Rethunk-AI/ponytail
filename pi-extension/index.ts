@@ -15,11 +15,11 @@ export { filterSkillBodyForMode }
 export const readDefaultMode = getDefaultMode
 export const readQuietStartup = getQuietStartup
 
-interface PiTheme {
+type PiTheme = {
   fg(color: string, text: string): string
 }
 
-export interface PiContext {
+export type PiContext = {
   ui?: {
     theme?: PiTheme
     setStatus?(key: string, text: string | undefined): void
@@ -29,27 +29,27 @@ export interface PiContext {
   sessionManager?: { getBranch?(): unknown[]; getEntries?(): unknown[] }
 }
 
-interface SessionEntry {
+type SessionEntry = {
   type?: string
   customType?: string
   data?: { mode?: unknown }
 }
 
-interface InputEvent {
+type InputEvent = {
   source?: string
   text?: string
 }
 
-interface BeforeAgentStartEvent {
+type BeforeAgentStartEvent = {
   systemPrompt?: string | string[]
   systemPromptOptions?: { sections?: Record<string, string> }
 }
 
-export interface SystemPromptResult {
+export type SystemPromptResult = {
   systemPrompt: string | string[]
 }
 
-interface PiCommand {
+type PiCommand = {
   description: string
   getArgumentCompletions?(prefix: string): { value: string; label: string }[] | null
   handler(args: string, ctx: PiContext): void | Promise<void>
@@ -57,7 +57,7 @@ interface PiCommand {
 
 type SessionEventName = 'session_tree' | 'session_switch' | 'session_branch'
 
-export interface PiApi {
+export type PiApi = {
   on(event: 'input', handler: (event: InputEvent | undefined, ctx: PiContext) => void): void
   on(
     event: 'before_agent_start',

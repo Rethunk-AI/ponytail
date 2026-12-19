@@ -34,22 +34,22 @@ const statePath = path.join(
 
 const WHITESPACE_RE = /\s+/
 
-interface Mentioned {
+type Mentioned = {
   mention?: unknown
 }
 
-interface PromptInput {
+type PromptInput = {
   text?: string
   files?: readonly (Mentioned & object)[]
   agents?: readonly (Mentioned & object)[]
   skills?: readonly (Mentioned & object)[]
 }
 
-interface Editor<T> {
+type Editor<T> = {
   add(item: T): void
 }
 
-interface SkillEntry {
+type SkillEntry = {
   id: string
   name: string
   description: string | undefined
@@ -57,28 +57,28 @@ interface SkillEntry {
   content: string
 }
 
-interface CommandRun {
+type CommandRun = {
   sessionID: string
   prompt: PromptInput
   delivery: string
 }
 
-interface CommandEntry {
+type CommandEntry = {
   name: string
   description: string | undefined
   execute(run: CommandRun): Promise<void>
 }
 
-interface SystemPart {
+type SystemPart = {
   type: 'text'
   text: string
 }
 
-interface SystemEvent {
+type SystemEvent = {
   system: SystemPart[]
 }
 
-interface PluginContext {
+type PluginContext = {
   skill: { transform(apply: (editor: Editor<SkillEntry>) => void): Promise<unknown> }
   command: { transform(apply: (editor: Editor<CommandEntry>) => void): Promise<unknown> }
   session: {
@@ -87,7 +87,7 @@ interface PluginContext {
   }
 }
 
-interface ServerInput {
+type ServerInput = {
   client?: {
     app?: {
       log(entry: { body: { service: string; level: string; message: string } }): unknown
@@ -95,24 +95,24 @@ interface ServerInput {
   }
 }
 
-interface LegacyConfig {
+type LegacyConfig = {
   command?: Record<string, { description: string | undefined; template: string }>
   skills?: { paths?: string[] }
 }
 
-interface LegacyHooks {
+type LegacyHooks = {
   config(config: LegacyConfig): void
   'experimental.chat.system.transform'(input: unknown, output: { system: string[] }): void
   'command.execute.before'(input: { command: string; arguments?: string; sessionID?: string }): void
 }
 
-interface PonytailPlugin {
+type PonytailPlugin = {
   id: string
   setup(ctx: PluginContext): Promise<void>
   server(input?: ServerInput): LegacyHooks
 }
 
-interface CommandDefinition {
+type CommandDefinition = {
   name: string
   description: string | undefined
   template: string
