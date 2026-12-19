@@ -19,8 +19,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { getXdgConfigHome } from '../../hooks/env.ts'
 import { getDefaultMode, normalizeMode, writeDefaultMode } from '../../hooks/ponytail-config.ts'
-import { getXdgConfigHome } from '../../hooks/ponytail-env.ts'
 import { getPonytailInstructions } from '../../hooks/ponytail-instructions.ts'
 import { parseCommandFile, parseSkillFile } from '../lib/ponytail-frontmatter.ts'
 

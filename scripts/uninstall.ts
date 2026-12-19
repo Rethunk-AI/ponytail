@@ -9,8 +9,8 @@ import fs from 'node:fs'
 
 import os from 'node:os'
 import path from 'node:path'
+import { getCodeBuddyConfigDir, getXdgConfigHome } from '../hooks/env.ts'
 import { getClaudeDir, getConfigPath, getQoderDir } from '../hooks/ponytail-config.ts'
-import { getCodeBuddyConfigDir, getXdgConfigHome } from '../hooks/ponytail-env.ts'
 import { hooksPath, uninstall as uninstallCursorHooks } from './cursor-hooks.ts'
 
 function removeIfExists(filePath: string, label: string): void {

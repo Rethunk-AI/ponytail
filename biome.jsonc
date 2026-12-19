@@ -397,9 +397,9 @@
         }
       }
     },
-    // Declared in canon.toml: the single validated reader of host env vars.
+    // canon ts-biomejs-biome-00001 — the validated env readers
     {
-      "includes": ["hooks/ponytail-env.ts"],
+      "includes": ["**/env.ts", "**/env-public.ts", "**/server/env.ts", "**/env/**"],
       "linter": { "rules": { "style": { "noProcessEnv": "off" } } }
     },
     // Declared in canon.toml: Pi and OpenCode load an extension only through its default export.

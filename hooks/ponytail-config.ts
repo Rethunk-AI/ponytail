@@ -19,7 +19,7 @@ import {
   getPonytailQuietStartup,
   getQoderConfigDir,
   getXdgConfigHome,
-} from './ponytail-env.ts'
+} from './env.ts'
 
 const DEFAULT_MODE = 'full'
 const RUNTIME_MODES: readonly string[] = ['off', 'lite', 'full', 'ultra']

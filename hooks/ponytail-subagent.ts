@@ -10,7 +10,7 @@
 // "^general$" is exact. Unset means inject into every subagent, as before.
 
 import vm from 'node:vm'
-import { getPonytailSubagentMatcher } from './ponytail-env.ts'
+import { getPonytailSubagentMatcher } from './env.ts'
 import { readMode, STDIN_FALLBACK_MS, writeHookOutput } from './ponytail-runtime.ts'
 
 const BOM_RE = /^\uFEFF/

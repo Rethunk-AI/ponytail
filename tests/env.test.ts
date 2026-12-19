@@ -23,7 +23,7 @@ import {
   getQoderConfigDir,
   getQoderSessionId,
   getXdgConfigHome,
-} from '../hooks/ponytail-env.ts'
+} from '../hooks/env.ts'
 
 function assignEnv(name: string, value: string | undefined) {
   if (value === undefined) {

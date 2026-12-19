@@ -13,7 +13,7 @@
 import fs from 'node:fs'
 
 import path from 'node:path'
-import { getGithubRefName, getGithubRefType } from '../hooks/ponytail-env.ts'
+import { getGithubRefName, getGithubRefType } from '../hooks/env.ts'
 
 const root = path.join(import.meta.dirname, '..')
 const PINNED_SEMVER = /^\d+\.\d+\.\d+$/

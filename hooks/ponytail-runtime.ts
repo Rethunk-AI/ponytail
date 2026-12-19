@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { getClaudeDir, getQoderDir } from './ponytail-config.ts'
 import {
   getClaudePluginRoot,
   getClaudeProjectDir,
@@ -13,7 +12,8 @@ import {
   getCursorVersion,
   getPluginData,
   getQoderSessionId,
-} from './ponytail-env.ts'
+} from './env.ts'
+import { getClaudeDir, getQoderDir } from './ponytail-config.ts'
 
 const PATH_SEPARATORS_RE = /[\\/]+/
 const STATE_FILE = '.ponytail-active'
