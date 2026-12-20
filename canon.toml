@@ -1,4 +1,4 @@
-reconciled = "canon v0.1.0-poc"
+reconciled = "canon v0.1.0"
 
 [deviations]
 "ts-biomejs-biome-00002 !skills/**/*.md" = "skill markdown is distributed verbatim"
