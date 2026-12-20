@@ -1,5 +1,5 @@
 reconciled = "canon v0.1.0-poc"
 
 [deviations]
-"ts-biome-00002 !skills/**/*.md" = "skill markdown is distributed verbatim"
-"ts-biome-00002 !.openclaw/**/*.md" = "agent-instruction copies are distributed verbatim"
+"ts-biomejs-biome-00002 !skills/**/*.md" = "skill markdown is distributed verbatim"
+"ts-biomejs-biome-00002 !.openclaw/**/*.md" = "agent-instruction copies are distributed verbatim"
