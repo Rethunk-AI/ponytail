@@ -3,3 +3,4 @@ reconciled = "canon v0.1.0"
 [deviations]
 "ts-biomejs-biome-00002 !skills/**/*.md" = "skill markdown is distributed verbatim"
 "ts-biomejs-biome-00002 !.openclaw/**/*.md" = "agent-instruction copies are distributed verbatim"
+"patterns-docs-00001" = "ships .cursor/rules to its users"
