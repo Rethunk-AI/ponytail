@@ -8,7 +8,7 @@
 // client). This checks the adapter's input/output behavior only; whether the
 // model actually receives the context is the live session check in that doc.
 
-import { test } from 'bun:test'
+import { afterAll, test } from 'bun:test'
 
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -42,7 +42,7 @@ for (const key of [
 }
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ponytail-cursor-'))
-process.on('exit', () => fs.rmSync(temp, { recursive: true, force: true }))
+afterAll(() => fs.rmSync(temp, { recursive: true, force: true }))
 
 type Env = Record<string, string | undefined>
 
