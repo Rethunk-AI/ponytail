@@ -8,6 +8,10 @@ listed under the upstream version they apply to.
 
 ## [Unreleased]
 
+### Fixed
+
+- A resumed session or subagent is no longer sent the ruleset a second time.
+
 ### Changed
 
 - `rgit release` bumps the seven plugin manifests named in `.rgit.toml`; `scripts/check-versions.ts` still guards them.

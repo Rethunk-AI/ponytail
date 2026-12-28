@@ -1076,11 +1076,33 @@ test('compaction keeps the live level', () => {
   assert.equal(fs.existsSync(compactFlag), false)
 
   // Every other source still starts at the default level.
-  for (const source of ['startup', 'resume', 'clear']) {
+  assert.equal(start('resume').stdout, '', 'a resumed conversation already holds the ruleset')
+  for (const source of ['startup', 'clear']) {
     assert.match(
       start(source).stdout,
       /PONYTAIL MODE ACTIVE — level: full/,
       `${source} must start at the default level`,
     )
   }
+})
+
+test('SubagentStart does not repeat its line to a resumed subagent', () => {
+  const dir = path.join(temp, 'resumed')
+  fs.mkdirSync(path.join(dir, '.claude'), { recursive: true })
+  fs.writeFileSync(path.join(dir, '.claude', '.ponytail-active'), 'full')
+  const env = { HOME: dir, USERPROFILE: dir }
+  const input = JSON.stringify({ agent_id: 'a1', transcript_path: path.join(dir, 's.jsonl') })
+  const first = run('ponytail-subagent.ts', env, input)
+  const output: HookOutput = JSON.parse(first.stdout)
+  fs.mkdirSync(path.join(dir, 's', 'subagents'), { recursive: true })
+  fs.writeFileSync(
+    path.join(dir, 's', 'subagents', 'agent-a1.jsonl'),
+    JSON.stringify({
+      attachment: {
+        type: 'hook_additional_context',
+        content: [output.hookSpecificOutput.additionalContext],
+      },
+    }),
+  )
+  assert.equal(run('ponytail-subagent.ts', env, input).stdout, '')
 })

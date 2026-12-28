@@ -85,6 +85,10 @@ function finish() {
   } catch {
     // No payload, or an unparseable one: treat it as a fresh session
   }
+  // A resumed conversation still holds the ruleset and its live level.
+  if (source === 'resume') {
+    process.exit(0)
+  }
   activate(source === 'compact' ? readMode() || 'off' : getDefaultMode())
 }
 

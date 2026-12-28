@@ -9,14 +9,18 @@
 // regex is unanchored and case-insensitive — "explore|general" matches either,
 // "^general$" is exact. Unset means inject into every subagent, as before.
 
+import fs from 'node:fs'
 import vm from 'node:vm'
 import { getPonytailSubagentMatcher } from './env.ts'
 import { readMode, STDIN_FALLBACK_MS, writeHookOutput } from './ponytail-runtime.ts'
 
 const BOM_RE = /^\uFEFF/
+const JSONL_RE = /\.jsonl$/
 
 type SubagentPayload = {
   agent_type?: unknown
+  agent_id?: unknown
+  transcript_path?: unknown
 }
 
 const mode = readMode()
@@ -33,6 +37,23 @@ const subagentText = (lvl: string) =>
     'End with what you skipped or did not check, and any risk.',
     ...(lvl === 'ultra' ? ['Question the parts the need does not justify.'] : []),
   ].join('\n')
+
+// A resumed subagent fires SubagentStart again; its own transcript shows whether it already has the text.
+function alreadyTold({ agent_id, transcript_path }: SubagentPayload): boolean {
+  if (!(typeof agent_id === 'string' && typeof transcript_path === 'string')) {
+    return false
+  }
+  const file = `${transcript_path.replace(JSONL_RE, '')}/subagents/agent-${agent_id}.jsonl`
+  const content = JSON.stringify(subagentText(level))
+  try {
+    return fs
+      .readFileSync(file, 'utf8')
+      .split('\n')
+      .some((l) => l.includes('"hook_additional_context"') && l.includes(content))
+  } catch {
+    return false
+  }
+}
 
 function inject(): void {
   try {
@@ -53,17 +74,8 @@ try {
   matcherRe = null
 }
 
-// No matcher → keep the original synchronous, stdin-independent path. On Windows
-// the PowerShell `if {}` wrapper can swallow the piped JSON so stdin 'end' never
-// fires; the default path must not wait on stdin or it would stall every
-// subagent spawn.
-if (!matcherRe) {
-  inject()
-  process.exit(0)
-}
-
-// Matcher set → read agent_type from stdin and skip only on a definite
-// mismatch. Missing/unparseable agent_type, a stdin error, or the timeout all
+// Read the payload from stdin and skip only on a repeat or a definite mismatch.
+// Missing/unparseable agent_type, a stdin error, or the timeout all
 // fail open (inject), so scoping never silently drops the persona.
 let input = ''
 let done = false
@@ -75,9 +87,10 @@ function finish() {
   done = true
 
   let agentType = ''
+  let payload: SubagentPayload = {}
   try {
     // Strip UTF-8 BOM some shells prepend when piping (breaks JSON.parse)
-    const payload: SubagentPayload = JSON.parse(input.replace(BOM_RE, ''))
+    payload = JSON.parse(input.replace(BOM_RE, '')) ?? {}
     agentType = String(payload.agent_type || '').trim()
   } catch {
     // Unparseable payload — fall through and inject to be safe.
@@ -87,13 +100,13 @@ function finish() {
   // Run it under a vm timeout; a timeout fails open like every other doubt.
   let matches = true
   try {
-    if (agentType) {
+    if (matcherRe && agentType) {
       matches = vm.runInNewContext('re.test(s)', { re: matcherRe, s: agentType }, { timeout: 100 })
     }
   } catch {
     matches = true
   }
-  if (!matches) {
+  if (!matches || alreadyTold(payload)) {
     process.exit(0)
   }
   inject()
